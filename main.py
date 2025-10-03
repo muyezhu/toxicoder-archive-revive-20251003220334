@@ -38,8 +38,18 @@ def process_image(image_path, output_dir, config):
         normalize_for_rag(alto_path, rag_dir)
 
         # --- Generate HTML ---
-        from src.generate_html import generate_html
-        generate_html(alto_path, html_dir)
+        from src.generate_html import create_html_from_alto
+
+        html_output_path = os.path.join(html_dir, f"{base_name}.html")
+        illustration_dir = os.path.join(html_dir, f"{base_name}_assets")
+
+        if not create_html_from_alto(
+            alto_path=alto_path,
+            output_html_path=html_output_path,
+            image_dir_path=illustration_dir,
+            original_scan_path=image_path,
+        ):
+            raise RuntimeError("Failed to generate HTML visualization")
 
         logging.info(f"Successfully processed image: {image_path}")
 
