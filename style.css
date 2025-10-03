@@ -1,0 +1,110 @@
+/* ALTO XML HTML Reconstruction Styles */
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    position: relative;
+}
+
+/* Container for the reconstructed page */
+.page-container {
+    position: relative;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    min-height: 800px;
+}
+
+/* Text spans from String elements */
+span {
+    font-size: 12px;
+    line-height: 1.2;
+    color: #333;
+    border: 1px solid transparent;
+    padding: 1px;
+    box-sizing: border-box;
+}
+
+/* Hover effect for text spans */
+span:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+    border-color: #007bff;
+    cursor: pointer;
+}
+
+/* Images from Illustration elements */
+img {
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+}
+
+/* Hover effect for images */
+img:hover {
+    border-color: #007bff;
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+}
+
+/* Fixed position button for original scan */
+.original-scan-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.scan-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.scan-link:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.scan-link:active {
+    transform: translateY(0);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .original-scan-button {
+        top: 10px;
+        right: 10px;
+    }
+    
+    .scan-link {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .original-scan-button {
+        display: none;
+    }
+    
+    body {
+        background-color: white;
+        padding: 0;
+    }
+    
+    .page-container {
+        box-shadow: none;
+    }
+}
