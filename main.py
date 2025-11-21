@@ -38,8 +38,15 @@ def process_image(image_path, output_dir, config):
         normalize_for_rag(alto_path, rag_dir)
 
         # --- Generate HTML ---
-        from src.generate_html import generate_html
-        generate_html(alto_path, html_dir)
+        from src.generate_html import create_html_from_alto
+        output_html_path = os.path.join(html_dir, f"{base_name}.html")
+        image_dir_path = os.path.join(html_dir, "images")
+        create_html_from_alto(
+            alto_path=alto_path,
+            output_html_path=output_html_path,
+            image_dir_path=image_dir_path,
+            original_scan_path=preprocessed_path
+        )
 
         logging.info(f"Successfully processed image: {image_path}")
 
